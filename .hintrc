@@ -1,0 +1,24 @@
+{
+  "extends": ["development"],
+  "hints": {
+    "compat-api/css": [
+      "warning",
+      {
+        "ignore": [
+          "scrollbar-width: none",
+          "text-wrap: balance"
+        ]
+      }
+    ],
+    "compat-api/html": [
+      "warning",
+      {
+        "ignore": [
+          "meta[name=theme-color]",
+          "video[playsinline]",
+          "iframe[referrerpolicy=no-referrer-when-downgrade]"
+        ]
+      }
+    ]
+  }
+}

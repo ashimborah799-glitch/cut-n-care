@@ -1,0 +1,14 @@
+# Scratch / temporary files
+scratch/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+*.code-workspace
+
+# Agent files
+.agents/

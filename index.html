@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PH Hair Studio is a unisex salon, bridal studio, and nail extension destination at Sohum Junction Mall, H S Road, RKB Path, Dibrugarh, Assam.">
+<meta name="theme-color" content="#050403">
+<link rel="icon" href="images/logo.png" type="image/png">
+<title>PH Hair Studio &#8212; Best Unisex Salon, Bridal Studio &amp; Nail Extension | Dibrugarh</title>
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-/+aY3Ojf2NvYfJpUzYvDgYm6ujVO5j9OfH0MSQACIp2swzKH7YECYPJr6nW+z5rHKL9oOmDnJ+6Hb2VDRzH59Q==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/booking-modal.css">
+
+<style>
+
+.hero {
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(247,183,24,0.12) 0%, rgba(5,4,3,0) 38%),
+    linear-gradient(180deg, #050403 0%, #0d0903 52%, #050403 100%);
+  display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden; text-align:center;
+  padding:calc(var(--nav-h) + 60px) clamp(1.2rem,4vw,3rem) 80px;
+}
+.hero-bg-grid {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(247,183,24,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247,183,24,0.04) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+.hero-glow {
+  position:absolute; width:800px; height:800px; border-radius:50%;
+  background:radial-gradient(circle, rgba(247,183,24,0.07) 0%, transparent 70%);
+  top:50%; left:50%; transform:translate(-50%,-50%); pointer-events:none;
+}
+.hero-content { position:relative; z-index:2; max-width:840px; }
+
+.hero-badge {
+  display:inline-flex; align-items:center; gap:10px;
+  border:1px solid var(--gold-line); padding:7px 20px; border-radius:100px;
+  margin-bottom:28px; animation:fadeInDown 0.7s ease both;
+}
+.hero-badge-dot { width:6px; height:6px; border-radius:50%; background:var(--gold); animation:pulse 2s infinite; }
+.hero-badge-text { font-size:0.6rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold); font-weight:600; }
+
+.hero-title {
+  font-family:var(--ff-serif); font-weight:300;
+  font-size:clamp(3.8rem,9vw,7.8rem);
+  color:var(--white); line-height:1; margin-bottom:8px;
+  animation:fadeInUp 0.7s ease 0.15s both;
+}
+.hero-title em { font-style:italic; color:var(--gold); }
+
+.hero-sub {
+  font-family:var(--ff-serif); font-style:italic;
+  font-size:clamp(1rem,2.5vw,1.5rem);
+  color:rgba(255,255,255,0.42); font-weight:300; letter-spacing:3px; margin-bottom:24px;
+  animation:fadeInUp 0.7s ease 0.25s both;
+}
+.hero-divider {
+  display:flex; align-items:center; gap:16px; justify-content:center; margin-bottom:24px;
+  animation:fadeIn 0.8s ease 0.3s both;
+}
+.hero-divider .hl { width:60px; height:1px; background:var(--gold-line); }
+.hero-divider .hd { width:5px; height:5px; transform:rotate(45deg); background:var(--gold); }
+
+.hero-desc {
+  font-size:0.88rem; color:rgba(255,255,255,0.52); line-height:1.9;
+  max-width:480px; margin:0 auto 40px;
+  animation:fadeInUp 0.7s ease 0.35s both;
+}
+.hero-btns {
+  display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
+  animation:fadeInUp 0.7s ease 0.45s both;
+}
+.hero-stats {
+  display:flex; gap:clamp(28px,6vw,64px); justify-content:center;
+  margin-top:72px; flex-wrap:wrap;
+  animation:fadeInUp 0.7s ease 0.6s both;
+}
+.hero-stat { text-align:center; }
+.hero-stat-num {
+  font-family:var(--ff-serif); font-size:clamp(2.4rem,5vw,3.4rem);
+  color:var(--gold); font-weight:500; line-height:1; display:block;
+}
+.hero-stat-lbl { font-size:0.58rem; letter-spacing:2.5px; text-transform:uppercase; color:rgba(255,255,255,0.38); margin-top:6px; display:block; }
+.hero-stat + .hero-stat { border-left:1px solid var(--gold-line); padding-left:clamp(28px,6vw,64px); }
+
+
+.services-preview { background:var(--black); position:relative; overflow:hidden; }
+.services-preview-video {
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; z-index:0; opacity:0.2;
+}
+.services-preview-overlay {
+  position:absolute; inset:0; z-index:1;
+  background:linear-gradient(180deg, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.7) 50%, rgba(10,10,10,0.9) 100%);
+}
+.services-preview > .container { position:relative; z-index:2; }
+.services-preview-header { text-align:center; margin-bottom:56px; }
+.srv-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+.srv-card {
+  border:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.02);
+  padding:36px 28px; border-radius:var(--radius);
+  transition:all 0.35s ease; position:relative; overflow:hidden; cursor:pointer;
+}
+.srv-card::after {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:var(--gold); transform:scaleX(0); transition:transform 0.35s ease; transform-origin:left;
+}
+.srv-card:hover { background:rgba(255,255,255,0.05); transform:translateY(-5px); border-color:var(--gold-line); }
+.srv-card:hover::after { transform:scaleX(1); }
+.srv-icon { font-size:1.9rem; margin-bottom:18px; display:block; color:var(--gold); }
+.srv-card h3 { font-family:var(--ff-serif); font-size:1.4rem; color:var(--gold); margin-bottom:10px; }
+.srv-card p  { font-size:0.78rem; color:rgba(255,255,255,0.45); line-height:1.75; }
+.srv-card-link {
+  display:inline-flex; align-items:center; gap:6px;
+  font-size:0.62rem; letter-spacing:2px; text-transform:uppercase;
+  color:var(--gold); margin-top:18px; font-weight:600; transition:gap 0.2s ease;
+}
+.srv-card:hover .srv-card-link { gap:10px; }
+
+
+.trans-preview { background:var(--cream); }
+.trans-header  { text-align:center; margin-bottom:52px; }
+.ba-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; margin-bottom:44px; }
+.ba-card { border-radius:var(--radius); overflow:hidden; box-shadow:0 8px 40px rgba(0,0,0,0.12); }
+.ba-images { display:grid; grid-template-columns:1fr 1fr; position:relative; }
+.ba-side  { position:relative; overflow:hidden; }
+.ba-side .img-placeholder { width:100%; height:260px; }
+.ba-divider-line {
+  position:absolute; left:50%; top:0; bottom:0; width:2px;
+  background:var(--white); transform:translateX(-50%); z-index:2;
+}
+.ba-icon {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:30px; height:30px; border-radius:50%; background:var(--white);
+  display:flex; align-items:center; justify-content:center; font-size:0.7rem; color:var(--gold); z-index:3;
+  box-shadow:0 2px 10px rgba(0,0,0,0.2);
+}
+.ba-tag {
+  position:absolute; bottom:0; left:0; right:0;
+  padding:7px 12px; font-size:0.6rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; text-align:center;
+}
+.ba-tag.before { background:rgba(0,0,0,0.65); color:rgba(255,255,255,0.8); }
+.ba-tag.after  { background:var(--gold); color:var(--black); }
+.ba-meta { background:var(--white); padding:16px 20px; }
+.ba-meta h4  { font-family:var(--ff-serif); font-size:1.1rem; color:var(--black-mid); }
+.ba-meta p   { font-size:0.72rem; color:var(--text-muted); margin-top:3px; }
+.trans-cta   { text-align:center; }
+
+
+.testimonials-home { background:var(--black); }
+.test-header { text-align:center; margin-bottom:48px; }
+.test-rating { font-family:var(--ff-serif); font-size:3.6rem; color:var(--gold); line-height:1; }
+.test-stars  { display:flex; gap:5px; justify-content:center; margin:10px 0 4px; color:var(--gold); }
+.test-stars i { font-size:1.2rem; }
+.test-count  { font-size:0.74rem; color:var(--grey); letter-spacing:1px; }
+.test-grid   { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+.test-card {
+  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.06);
+  border-radius:var(--radius); padding:28px 26px;
+  transition:transform 0.3s ease, border-color 0.3s ease;
+}
+.test-card:hover { transform:translateY(-4px); border-color:var(--gold-line); }
+.test-card-top { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.test-avatar {
+  width:46px; height:46px; border-radius:50%; background:var(--gold);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--ff-serif); font-size:1.2rem; color:var(--black); font-weight:600; flex-shrink:0;
+}
+.test-name { font-size:0.84rem; font-weight:600; color:var(--white); }
+.test-date { font-size:0.66rem; color:var(--grey); margin-top:2px; }
+.test-stars-sm { display:flex; gap:2px; margin-bottom:10px; color:var(--gold); }
+.test-stars-sm i { font-size:0.75rem; }
+.test-text { font-size:0.8rem; color:rgba(255,255,255,0.5); line-height:1.85; font-style:italic; }
+.test-cta  { text-align:center; margin-top:44px; }
+
+@media (max-width:768px) {
+  .hero-stat + .hero-stat { border-left:none; padding-left:0; }
+  .ba-row { grid-template-columns:1fr; }
+}
+@media (max-width:520px) { .gallery-strip { display:none; } }
+</style>
+</head>
+<body>
+
+
+<div id="page-loader">
+  <div class="loader-logo"><img src="images/logo.png" alt="PH Hair Studio"></div>
+  <div class="loader-line"></div>
+</div>
+
+
+<nav class="navbar">
+  <a class='nav-brand' href='/'>
+    <div class="nav-brand-circle"><img src="images/logo.png" alt="PH Hair Studio Logo"></div>
+    <div>
+      <div class="nav-brand-text">PH Hair Studio</div>
+      <span class="nav-brand-sub">Unisex Salon &amp; Academy</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href='/'>Home</a></li>
+    <li><a href='/pages/about'>About</a></li>
+    <li><a href='/pages/services'>Services</a></li>
+    <li><a href='/pages/premium'>Premium</a></li>
+    <li><a href='/pages/transformations'>Transformations</a></li>
+    <li><a href='/pages/reviews'>Reviews</a></li>
+    <li><a href='/pages/contact'>Contact</a></li>
+  </ul>
+  <a href="#" class="nav-cta" data-open-booking>
+    <i class="fa-regular fa-calendar-check"></i> Book Now
+  </a>
+  <div class="nav-toggle" id="navToggle">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+
+<div class="nav-drawer" id="navDrawer">
+  <a href='/'><i class="fa-solid fa-house"></i> Home</a>
+  <a href='/pages/about'><i class="fa-solid fa-circle-info"></i> About</a>
+  <a href='/pages/services'><i class="fa-solid fa-scissors"></i> Services</a>
+  <a href='/pages/premium'><i class="fa-solid fa-crown"></i> Premium</a>
+  <a href='/pages/transformations'><i class="fa-solid fa-images"></i> Transformations</a>
+  <a href='/pages/reviews'><i class="fa-solid fa-star"></i> Reviews</a>
+  <a href='/pages/contact'><i class="fa-solid fa-location-dot"></i> Contact</a>
+  <a href="#" class="drawer-book" data-open-booking>
+    <i class="fa-brands fa-whatsapp"></i> Book Now via WhatsApp
+  </a>
+</div>
+
+
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      <span class="hero-badge-text">Best Unisex Salon &#183; Bridal Studio &#183; Nail Extension</span>
+      <span class="hero-badge-dot"></span>
+    </div>
+
+    <h1 class="hero-title">PH <em>Hair Studio</em></h1>
+    <img src="images/logo.png" alt="PH Hair Studio Logo" class="hero-logo">
+    <p class="hero-sub">Where Beauty Meets Expertise</p>
+
+    <div class="hero-divider">
+      <span class="hl"></span><span class="hd"></span><span class="hl"></span>
+    </div>
+
+    <p class="hero-desc">A premium unisex salon, bridal studio, and nail extension destination at Sohum Junction Mall, H S Road, RKB Path, Dibrugarh.</p>
+
+    <div class="hero-btns">
+      <a href="#" class="btn btn-gold" data-open-booking>
+        <i class="fa-regular fa-calendar-check"></i> Book Appointment
+      </a>
+      <a class='btn btn-outline-white' href='/pages/services'>
+        <i class="fa-solid fa-scissors"></i> Explore Services
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-count="500" data-suffix="+">0+</span>
+        <span class="hero-stat-lbl">Happy Clients</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-count="25" data-suffix="+">0+</span>
+        <span class="hero-stat-lbl">Services Offered</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num" data-count="5" data-suffix="&#9733;">0&#9733;</span>
+        <span class="hero-stat-lbl">Google Rating</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="gallery-strip">
+  <div class="gs-cell">
+    <img src="images/salon-1.jpg" alt="Cut &amp; Care salon reception" loading="lazy">
+    <span class="gs-cell-label">Reception &amp; Welcome</span>
+  </div>
+  <div class="gs-cell">
+    <img src="images/salon-2.jpg" alt="Cut &amp; Care styling stations and hair products" loading="lazy">
+    <span class="gs-cell-label">Hair Styling Area</span>
+  </div>
+  <div class="gs-cell">
+    <img src="images/salon-3.jpg" alt="Cut &amp; Care spa treatment room" loading="lazy">
+    <span class="gs-cell-label">Spa Treatment Room</span>
+  </div>
+  <div class="gs-cell">
+    <img src="images/salon-4.jpg" alt="Cut &amp; Care hair wash stations" loading="lazy">
+    <span class="gs-cell-label">Hair Wash Lounge</span>
+  </div>
+  <div class="gs-cell">
+    <img src="images/salon-5.jpg" alt="Cut &amp; Care salon interior" loading="lazy">
+    <span class="gs-cell-label">Main Salon Floor</span>
+  </div>
+</div>
+
+
+<section class="section services-preview">
+  <video class="services-preview-video" autoplay muted loop playsinline>
+    <source src="videos/Video-440.mp4" type="video/mp4">
+  </video>
+  <div class="services-preview-overlay"></div>
+  <div class="container">
+    <div class="services-preview-header reveal">
+      <span class="section-eyebrow">What We Offer</span>
+      <h2 class="section-title light">Our <em>Services</em></h2>
+      <div class="section-rule center"></div>
+      <p class="section-lead light center">PH Hair Studio menu categories from hair care to bridal styling.</p>
+    </div>
+    <div class="srv-grid">
+      <a class='srv-card reveal reveal-delay-1' href='/pages/services#cat1'>
+        <span class="srv-icon"><i class="fa-solid fa-scissors"></i></span>
+        <h3>Women&apos;s Care | Styling</h3>
+        <p>Basic care, styling, treatments, global hair colour, fashion hair colour, spa rituals and piercing.</p>
+        <span class="srv-card-link">Explore <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a class='srv-card reveal reveal-delay-2' href='/pages/services#cat2'>
+        <span class="srv-icon"><i class="fa-solid fa-spa"></i></span>
+        <h3>Mens - Care | Beauty | Spa</h3>
+        <p>Basic care, colour, spa rituals and treatments from the updated PH Hair Studio menu.</p>
+        <span class="srv-card-link">Explore <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a class='srv-card reveal reveal-delay-3' href='/pages/services#cat3'>
+        <span class="srv-icon"><i class="fa-solid fa-face-smile-beam"></i></span>
+        <h3>Bleaching &amp; Waxing</h3>
+        <p>Bleaching for men/women plus women&apos;s and men&apos;s waxing services.</p>
+        <span class="srv-card-link">Explore <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a class='srv-card reveal reveal-delay-4' href='/pages/services#cat4'>
+        <span class="srv-icon"><i class="fa-solid fa-hand-sparkles"></i></span>
+        <h3>Manicure, Pedicure &amp; Therapies</h3>
+        <p>Manicure, pedicure, threading, massage therapies and body polishing.</p>
+        <span class="srv-card-link">Explore <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a class='srv-card reveal reveal-delay-1' href='/pages/services#cat5'>
+        <span class="srv-icon"><i class="fa-solid fa-hand-holding-heart"></i></span>
+        <h3>Facial Treatments &amp; Nail Services</h3>
+        <p>O3+, Lotus, Hydra, Korean facial and nail services from the updated price list.</p>
+        <span class="srv-card-link">Explore <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+      <a class='srv-card reveal reveal-delay-2' href='/pages/services#cat6'>
+        <span class="srv-icon"><i class="fa-solid fa-gem"></i></span>
+        <h3>Makeup &amp; Styling</h3>
+        <p>Hair jura, saree draping, eye makeup, party makeup, wedding makeup and bridal package.</p>
+        <span class="srv-card-link">Explore <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+    </div>
+    <div class="centered-action">
+      <a class='btn btn-outline-gold reveal' href='/pages/services'>
+        <i class="fa-solid fa-list"></i> View All Services
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<section class="section premium-preview">
+  <div class="container">
+    <div class="premium-preview-heading reveal">
+      <span class="section-eyebrow">Premium</span>
+      <h2 class="section-title">Luxurious, Premium &amp; <em>Exclusive Brands</em></h2>
+      <div class="section-rule center"></div>
+      <p class="section-lead center">A curated edit of premium skin brands and advanced hair rituals selected for luminous results, deep repair and a refined salon experience.</p>
+    </div>
+    <div class="premium-preview-grid">
+      <article class="premium-card reveal reveal-delay-1">
+        <div class="premium-card-media">
+          <img src="images/casmara.jpg" alt="Casmara Made in Spain" loading="lazy">
+        </div>
+        <div class="premium-card-body">
+          <span class="premium-card-tag">Skin Brand</span>
+          <h3>Casmara Made in Spain</h3>
+          <p>A luxury Spanish skin care line loved for sensorial facial rituals, hydration and visible radiance.</p>
+          <ul class="premium-card-list">
+          <li><i class="fa-solid fa-check"></i><span>European facial expertise</span></li>
+          <li><i class="fa-solid fa-check"></i><span>Glow-focused finishing</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="premium-card reveal reveal-delay-2">
+        <div class="premium-card-media">
+          <img src="images/3tenx.jpg" alt="3TENX Results for real" loading="lazy">
+        </div>
+        <div class="premium-card-body">
+          <span class="premium-card-tag">Hair Ritual</span>
+          <h3>3TENX Results for real</h3>
+          <p>Targeted hair rituals created for real transformation, smoother texture and stronger, healthier-looking lengths.</p>
+          <ul class="premium-card-list">
+          <li><i class="fa-solid fa-check"></i><span>High-performance repair</span></li>
+          <li><i class="fa-solid fa-check"></i><span>Glossy texture control</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="premium-card reveal reveal-delay-3">
+        <div class="premium-card-media">
+          <img src="images/keratin.jpg" alt="Beauty Garage Professional" loading="lazy">
+        </div>
+        <div class="premium-card-body">
+          <span class="premium-card-tag">Hair Ritual</span>
+          <h3>Beauty Garage Professional</h3>
+          <p>Professional keratin, botox and smoothing rituals designed for shine, repair and luxurious salon finish.</p>
+          <ul class="premium-card-list">
+          <li><i class="fa-solid fa-check"></i><span>Keratin &amp; botox expertise</span></li>
+          <li><i class="fa-solid fa-check"></i><span>Frizz control with softness</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <div class="premium-banner reveal">
+      <div>
+        <span class="premium-inline-label">Professional Touch</span>
+        <h3>Luxury rituals for glow, repair and elevated finishing.</h3>
+        <p>From Casmara skin care to 3TENX and Beauty Garage hair rituals, this premium collection brings trusted international performance to every appointment.</p>
+      </div>
+      <a class='btn btn-gold' href='/pages/premium'><i class="fa-solid fa-crown"></i> Explore Premium</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="section testimonials-home">
+  <div class="container">
+    <div class="test-header reveal">
+      <span class="section-eyebrow">Client Love</span>
+      <div class="test-rating">4.7</div>
+      <div class="test-stars">
+        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+      </div>
+      <p class="test-count">Google and Justdial review highlights &#183; Dibrugarh</p>
+      <h2 class="section-title light section-title-spaced">What Clients <em>Appreciate</em></h2>
+      <div class="section-rule center"></div>
+    </div>
+    <div class="test-grid">
+      <div class="test-card reveal reveal-delay-1">
+        <div class="test-card-top">
+          <div class="test-avatar">G</div>
+          <div><div class="test-name">Nabinash Kutum</div><div class="test-date">5.0 rating</div></div>
+        </div>
+        <div class="test-stars-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="test-text">"Luxurious vibe, high-quality products. I had an excellent experience!"</p>
+      </div>
+      <div class="test-card reveal reveal-delay-2">
+        <div class="test-card-top">
+          <div class="test-avatar">D</div>
+          <div><div class="test-name">Dipendra</div><div class="test-date">5.0 rating</div></div>
+        </div>
+        <div class="test-stars-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="test-text">"Exceptional! The salon maintained impeccable hygiene standards."</p>
+      </div>
+      <div class="test-card reveal reveal-delay-3">
+        <div class="test-card-top">
+          <div class="test-avatar">M</div>
+          <div><div class="test-name">Mr Xyz</div><div class="test-date">5.0 rating</div></div>
+        </div>
+        <div class="test-stars-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p class="test-text">"Excellent results, high-quality products. Great offers make it the perfect place."</p>
+      </div>
+    </div>
+    <div class="test-cta">
+      <a class='btn btn-outline-gold reveal' href='/pages/reviews'>
+        <i class="fa-solid fa-comments"></i> Read All Reviews
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">PH Hair Studio</div>
+      <div class="gold-divider footer-divider">
+        <div class="line"></div><div class="gem"></div>
+      </div>
+      <p class="footer-brand-desc">Your premium unisex salon, bridal studio, and nail extension destination at Sohum Junction Mall, H S Road, RKB Path, Dibrugarh.</p>
+      <div class="footer-social">
+        <a href="https://share.google/SBqxm7L2JY4TTRa3z" target="_blank" rel="noopener noreferrer" class="s-google" title="Google Profile">
+          <i class="fa-brands fa-google"></i>
+        </a>
+        <a href="https://www.facebook.com/p/PH-Unisex-Salon-Academy-61565883274161" target="_blank" rel="noopener noreferrer" class="s-facebook" title="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="https://www.instagram.com/_ph_hairstudio_/" target="_blank" rel="noopener noreferrer" class="s-instagram" title="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://wa.me/916002550268" target="_blank" rel="noopener noreferrer" class="s-whatsapp" title="WhatsApp">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <a href="tel:+916002550268" title="Call Us">
+          <i class="fa-solid fa-phone"></i>
+        </a>
+        <a href="https://share.google/SBqxm7L2JY4TTRa3z" target="_blank" rel="noopener noreferrer" class="s-google" title="Google Maps">
+          <i class="fa-solid fa-location-dot"></i>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href='/pages/about'><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+        <li><a href='/pages/services'><i class="fa-solid fa-chevron-right"></i> Services</a></li>
+        <li><a href='/pages/premium'><i class="fa-solid fa-chevron-right"></i> Premium</a></li>
+        <li><a href='/pages/transformations'><i class="fa-solid fa-chevron-right"></i> Transformations</a></li>
+        <li><a href='/pages/reviews'><i class="fa-solid fa-chevron-right"></i> Reviews</a></li>
+        <li><a href='/pages/contact'><i class="fa-solid fa-chevron-right"></i> Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href='/pages/services#cat1'><i class="fa-solid fa-chevron-right"></i> Women&apos;s Care</a></li>
+        <li><a href='/pages/services#cat2'><i class="fa-solid fa-chevron-right"></i> Men&apos;s Care</a></li>
+        <li><a href='/pages/services#cat3'><i class="fa-solid fa-chevron-right"></i> Waxing &amp; Bleaching</a></li>
+        <li><a href='/pages/services#cat4'><i class="fa-solid fa-chevron-right"></i> Hands, Feet &amp; Therapy</a></li>
+        <li><a href='/pages/services#cat5'><i class="fa-solid fa-chevron-right"></i> Facials &amp; Nails</a></li>
+        <li><a href='/pages/services#cat6'><i class="fa-solid fa-chevron-right"></i> Makeup &amp; Bridal</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Opening Hours</h5>
+      <ul class="footer-hours">
+        <li><span>Mon &#8211; Fri</span><span>10am &#8211; 8pm</span></li>
+        <li><span>Saturday</span><span>10am &#8211; 8pm</span></li>
+        <li><span>Sunday</span><span>10am &#8211; 8pm</span></li>
+      </ul>
+      <a href="tel:+916002550268" class="footer-phone">
+        <i class="fa-solid fa-phone"></i>+91-6002550268
+      </a>
+      <p class="footer-address">2nd Floor, Sohum Junction Mall, H S Road, RKB Path, Dibrugarh, Assam 786001</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 PH Hair Studio Unisex Salon. All rights reserved.</p>
+    <p>Dibrugarh, Assam &nbsp;|&nbsp; <a href="tel:+916002550268">+91-6002550268</a></p>
+    <p class="footer-credit">Made With &#10084;&#65039; by Madhurjya &amp; Jayant</p>
+  </div>
+</footer>
+
+
+<a class="wa-float" href="https://wa.me/916002550268" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+
+<div id="booking-modal" class="bm-overlay" role="dialog" aria-modal="true" aria-labelledby="bm-title">
+  <div class="bm-panel">
+    <button class="bm-close" id="bmClose" aria-label="Close booking form">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="bm-header">
+      <span class="bm-eyebrow">Reserve Your Visit</span>
+      <h2 class="bm-title" id="bm-title">Book an <em>Appointment</em></h2>
+      <div class="bm-rule"></div>
+    </div>
+    <div class="bm-body">
+      <div class="bm-row bm-row-2">
+        <div class="bm-field">
+          <label for="bm-name">Full Name <span class="bm-req">*</span></label>
+          <input type="text" id="bm-name" placeholder="Your name" autocomplete="name" name="bm-name">
+        </div>
+        <div class="bm-field">
+          <label for="bm-phone">Phone Number <span class="bm-req">*</span></label>
+          <input type="tel" id="bm-phone" placeholder="+91 XXXXX XXXXX" autocomplete="tel" name="bm-phone">
+        </div>
+      </div>
+      <div class="bm-row bm-row-2">
+        <div class="bm-field">
+          <label for="bm-service">Service</label>
+          <select id="bm-service" name="bm-service">
+            <option value="">&#8212; Select a service &#8212;</option>
+            <optgroup label="Women&apos;s Care | Styling">
+              <option>Ladies Haircut with Shampoo + Blow Dry</option>
+              <option>Straightening / Smoothing / Rebonding</option>
+              <option>Global Hair Colour</option>
+              <option>Fashion Hair Colour</option>
+              <option>Hair Spa / Rituals</option>
+            </optgroup>
+            <optgroup label="Mens - Care | Beauty | Spa">
+              <option>Haircut (Shampoo + Blowdry)</option>
+              <option>Shaving / Beard Clipping</option>
+              <option>Mens Colour</option>
+              <option>Mens Spa &amp; Rituals</option>
+              <option>Mens Treatments</option>
+            </optgroup>
+            <optgroup label="Bleaching, Waxing Men/Women">
+              <option>Bleaching</option>
+              <option>Waxing - Women</option>
+              <option>Waxing - Men</option>
+            </optgroup>
+            <optgroup label="Manicure, Pedicure, Threading &amp; Therapies">
+              <option>Manicure &amp; Pedicure</option>
+              <option>Massages &amp; Therapies</option>
+              <option>Threading - Women</option>
+              <option>Threading - Men</option>
+            </optgroup>
+            <optgroup label="Facial Treatments &amp; Nail Services">
+              <option>O3+ Facials Menu</option>
+              <option>Lotus Facial</option>
+              <option>Hydra &amp; Korean Facial</option>
+              <option>Nail Services</option>
+            </optgroup>
+            <optgroup label="Makeup &amp; Styling Service Menu">
+              <option>Party Makeup</option>
+              <option>Wedding Makeup</option>
+              <option>Bridal Package</option>
+              <option>Hair Jura</option>
+              <option>Saree Draping / Lehenga Outfit</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="bm-field">
+          <label for="bm-date">Preferred Date</label>
+          <input type="date" id="bm-date" name="bm-date">
+        </div>
+      </div>
+      <div class="bm-row bm-row-2">
+        <div class="bm-field">
+          <label for="bm-time">Preferred Time</label>
+          <select id="bm-time" name="bm-time">
+            <option value="">&#8212; Select time &#8212;</option>
+            <option>10:00 AM</option><option>10:30 AM</option>
+            <option>11:00 AM</option><option>11:30 AM</option>
+            <option>12:00 PM</option><option>12:30 PM</option>
+            <option>01:00 PM</option><option>01:30 PM</option>
+            <option>02:00 PM</option><option>02:30 PM</option>
+            <option>03:00 PM</option><option>03:30 PM</option>
+            <option>04:00 PM</option><option>04:30 PM</option>
+            <option>05:00 PM</option><option>05:30 PM</option>
+            <option>06:00 PM</option><option>06:30 PM</option>
+            <option>07:00 PM</option><option>07:30 PM</option>
+          </select>
+        </div>
+        <div class="bm-field">
+          <label for="bm-msg">Message <span class="bm-opt">(optional)</span></label>
+          <input type="text" id="bm-msg" placeholder="Any special requests&#8230;" name="bm-msg">
+        </div>
+      </div>
+      <div class="bm-note">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Tapping <strong>Confirm Booking</strong> opens WhatsApp with your details pre-filled so we can confirm instantly.</span>
+      </div>
+      <button class="bm-submit" data-booking-submit>
+        <i class="fa-brands fa-whatsapp"></i> Confirm Booking via WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

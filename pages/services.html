@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services &#8212; PH Hair Studio | Hair, Skin, Grooming &amp; Bridal</title>
+<meta name="theme-color" content="#050403">
+<link rel="icon" href="../images/logo.png" type="image/png">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-/+aY3Ojf2NvYfJpUzYvDgYm6ujVO5j9OfH0MSQACIp2swzKH7YECYPJr6nW+z5rHKL9oOmDnJ+6Hb2VDRzH59Q==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/booking-modal.css">
+<style>
+.menu-hero {
+  position:relative;
+  overflow:hidden;
+  width:100%;
+  max-width:100vw;
+  min-height:360px;
+  padding:calc(var(--nav-h) + 70px) clamp(1.2rem,4vw,3rem) 72px;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(247,183,24,0.26), transparent 26%),
+    radial-gradient(circle at 82% 28%, rgba(247,183,24,0.16), transparent 24%),
+    linear-gradient(135deg, #050403 0%, #15100a 54%, #050403 100%);
+  color:var(--white);
+}
+.menu-hero::before {
+  content:none;
+}
+.menu-hero::after {
+  content:'';
+  position:absolute;
+  right:-120px;
+  bottom:-180px;
+  width:420px;
+  height:420px;
+  border:1px solid rgba(247,183,24,0.22);
+  border-radius:50%;
+  box-shadow:0 0 0 38px rgba(247,183,24,0.04);
+}
+.menu-hero-inner {
+  position:relative;
+  z-index:1;
+  max-width:var(--max-w);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:36px;
+  align-items:end;
+  min-width:0;
+}
+.menu-kicker {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:var(--gold);
+  font-size:0.72rem;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  font-weight:700;
+  margin-bottom:16px;
+}
+.menu-hero h1 {
+  font-family:var(--ff-serif);
+  font-size:clamp(3rem,8vw,7rem);
+  line-height:0.86;
+  font-weight:500;
+  max-width:820px;
+}
+.menu-hero h1 em {
+  color:var(--gold);
+  font-style:italic;
+}
+.menu-hero p {
+  max-width:620px;
+  margin-top:24px;
+  color:rgba(255,255,255,0.72);
+  line-height:1.75;
+  overflow-wrap:break-word;
+}
+.menu-hero-card {
+  min-width:250px;
+  padding:24px;
+  border:1px solid rgba(247,183,24,0.28);
+  background:rgba(255,255,255,0.06);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+  box-shadow:0 24px 70px rgba(0,0,0,0.28);
+  max-width:100%;
+  min-width:0;
+}
+.menu-hero-card span {
+  display:block;
+  font-size:0.68rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.55);
+  margin-bottom:8px;
+}
+.menu-hero-card strong {
+  display:block;
+  color:var(--gold);
+  font-family:var(--ff-sans);
+  font-size:1.05rem;
+  font-weight:700;
+  letter-spacing:0.2px;
+}
+.menu-hero-card strong:first-of-type { font-size:1.12rem; }
+.cat-nav-wrap {
+  background:rgba(255,255,255,0.88);
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  position:sticky; top:var(--nav-h); z-index:800;
+  padding:12px clamp(1.2rem,4vw,3rem);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+  box-shadow:0 16px 36px rgba(0,0,0,0.06);
+  max-width:100vw;
+}
+.cat-nav {
+  max-width:var(--max-w); margin:0 auto;
+  display:flex; gap:10px; overflow-x:auto;
+  scrollbar-width:none;
+}
+.cat-nav::-webkit-scrollbar { display:none; }
+.cat-nav-item {
+  flex-shrink:0; padding:12px 18px;
+  font-size:0.68rem; letter-spacing:2px; text-transform:uppercase; font-weight:600;
+  color:var(--text-muted); border:1px solid rgba(0,0,0,0.08);
+  border-radius:999px;
+  cursor:pointer; transition:all 0.25s ease; white-space:nowrap;
+  background:var(--white);
+}
+.cat-nav-item:hover, .cat-nav-item.active {
+  color:var(--black);
+  border-color:rgba(247,183,24,0.55);
+  background:linear-gradient(135deg, rgba(247,183,24,0.18), rgba(247,183,24,0.05));
+  box-shadow:0 10px 22px rgba(0,0,0,0.08);
+}
+
+
+.service-cat { scroll-margin-top:calc(var(--nav-h) + 72px); position:relative; overflow:hidden; max-width:100vw; }
+.service-cat.dark {
+  background:
+    radial-gradient(circle at 8% 0%, rgba(247,183,24,0.12), transparent 28%),
+    linear-gradient(180deg, #050403 0%, #0d0a07 100%);
+}
+.service-cat.light {
+  background:
+    radial-gradient(circle at 92% 8%, rgba(247,183,24,0.12), transparent 26%),
+    var(--white);
+}
+.service-cat.cream {
+  background:
+    radial-gradient(circle at 15% 12%, rgba(247,183,24,0.14), transparent 28%),
+    var(--cream);
+}
+.service-cat > .container {
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:24px;
+  width:100%;
+  min-width:0;
+}
+.service-cat-header { text-align:center; margin-bottom:56px; }
+.service-cat > .container > .service-cat-header {
+  grid-column:1 / -1;
+  margin-bottom:28px;
+}
+.service-cat-icon { font-size:3rem; margin-bottom:16px; }
+
+
+.sub-cat {
+  position:relative;
+  margin-bottom:0;
+  padding:26px;
+  border-radius:8px;
+  border:1px solid rgba(247,183,24,0.14);
+  background:rgba(255,255,255,0.78);
+  box-shadow:0 18px 50px rgba(0,0,0,0.08);
+  min-width:0;
+  max-width:100%;
+}
+.dark .sub-cat {
+  background:linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  border-color:rgba(247,183,24,0.2);
+  box-shadow:0 22px 70px rgba(0,0,0,0.26);
+}
+.cream .sub-cat {
+  background:rgba(255,255,255,0.72);
+}
+.sub-cat::before {
+  content:'';
+  position:absolute;
+  top:0;
+  left:24px;
+  right:24px;
+  height:3px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.sub-cat:last-child { margin-bottom:0; }
+.sub-cat-title {
+  font-family:var(--ff-serif); font-size:1.72rem; margin-bottom:18px;
+  padding-bottom:12px; position:relative; display:flex; align-items:center; gap:10px;
+}
+.sub-cat-title::before {
+  content:'';
+  width:9px;
+  height:9px;
+  background:var(--gold);
+  transform:rotate(45deg);
+  flex:0 0 auto;
+}
+.sub-cat-title::after {
+  content:''; position:absolute; bottom:0; left:0; width:40px; height:2px; background:var(--gold);
+}
+.dark .sub-cat-title { color:var(--gold); }
+.light .sub-cat-title, .cream .sub-cat-title { color:var(--black-mid); }
+
+
+.price-table {
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  margin-bottom:8px;
+  table-layout:fixed;
+  min-width:0;
+}
+.price-table th {
+  text-align:left; font-size:0.65rem; letter-spacing:2px; text-transform:uppercase;
+  font-weight:700; padding:9px 0 13px; border-bottom:1px solid rgba(247,183,24,0.45);
+}
+.price-table td {
+  padding:12px 0; font-size:0.84rem; border-bottom:1px solid rgba(128,128,128,0.15);
+  vertical-align:top;
+  line-height:1.45;
+  overflow-wrap:break-word;
+}
+.price-table th:last-child,
+.price-table td:last-child {
+  width:34%;
+  text-align:right;
+  white-space:nowrap;
+  padding-left:18px;
+}
+.price-table tr:last-child td { border-bottom:none; }
+.price-table tbody tr { transition:background 0.2s ease; }
+.price-table tbody tr:hover { background:rgba(247,183,24,0.06); }
+.price-table small {
+  display:block;
+  margin-top:2px;
+  color:inherit;
+  opacity:0.72;
+  font-size:0.68rem;
+}
+
+.dark .price-table th { color:var(--gold); }
+.dark .price-table td { color:rgba(255,255,255,0.7); }
+.dark .price-table td:last-child { color:var(--gold); font-weight:600; }
+
+.light .price-table th, .cream .price-table th { color:var(--black-mid); }
+.light .price-table td, .cream .price-table td { color:var(--text-muted); }
+.light .price-table td:last-child, .cream .price-table td:last-child { color:var(--gold); font-weight:600; }
+
+
+.brand-block { margin-bottom:32px; }
+.brand-block:last-child { margin-bottom:0; }
+.brand-name {
+  font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; font-weight:700;
+  margin-bottom:12px; padding:6px 14px; display:inline-block; border-radius:2px;
+}
+.dark .brand-name { background:rgba(247,183,24,0.12); color:var(--gold); }
+.light .brand-name, .cream .brand-name { background:rgba(247,183,24,0.1); color:var(--black-mid); }
+
+
+.bridal-section .sub-cat-title { color:var(--gold); }
+.bridal-section .price-table th { color:var(--gold); }
+.bridal-section .price-table td { color:rgba(255,255,255,0.8); }
+.bridal-section .price-table td:last-child { color:var(--gold); font-weight:600; }
+.bridal-section .price-table { border-bottom-color:rgba(255,255,255,0.08); }
+.bridal-section .price-table td { border-bottom:1px solid rgba(255,255,255,0.08); }
+
+
+.bridal-section {
+  background:var(--black);
+  position:relative; overflow:hidden;
+}
+.bridal-section::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at 50% 0%, rgba(247,183,24,0.08) 0%, transparent 60%);
+}
+.bridal-inner {
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(300px,0.9fr);
+  gap:24px;
+}
+.bridal-inner .service-cat-header {
+  grid-column:1 / -1;
+  margin-bottom:28px;
+}
+.bridal-section .sub-cat {
+  background:linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+}
+.bridal-grid { display:grid; grid-template-columns:1fr 1fr; gap:clamp(40px,7vw,80px); align-items:center; margin-top:48px; }
+.bridal-img .img-placeholder { height:500px; border-radius:3px; }
+.bridal-packages { display:flex; flex-direction:column; gap:16px; }
+.bridal-pkg {
+  border:1px solid var(--gold-line); padding:28px; border-radius:8px;
+  background:linear-gradient(145deg, rgba(247,183,24,0.13), rgba(255,255,255,0.04));
+  box-shadow:0 22px 70px rgba(0,0,0,0.28);
+  transition:all 0.3s ease;
+}
+.bridal-pkg:hover { background:rgba(247,183,24,0.06); }
+.bridal-pkg-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px; }
+.bridal-pkg h4 { font-family:var(--ff-serif); font-size:1.2rem; color:var(--gold); }
+.bridal-pkg-price { font-family:var(--ff-serif); font-size:1.4rem; color:var(--white); font-weight:500; }
+.bridal-pkg p { font-size:0.82rem; color:rgba(255,255,255,0.68); line-height:1.8; }
+.bridal-pkg-includes { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
+.bridal-tag {
+  font-size:0.6rem; letter-spacing:1px; text-transform:uppercase;
+  border:1px solid var(--gold-line); color:var(--gold);
+  padding:3px 10px; border-radius:100px;
+}
+
+@media (max-width:900px) {
+  .menu-hero,
+  .cat-nav-wrap,
+  .service-cat,
+  .bridal-section {
+    overflow-x:hidden;
+  }
+  .section.service-cat,
+  .section.bridal-section {
+    padding-left:16px;
+    padding-right:16px;
+  }
+  .menu-hero-inner,
+  .service-cat > .container,
+  .bridal-inner {
+    width:calc(100vw - 32px);
+    max-width:calc(100vw - 32px);
+    margin-left:0;
+    margin-right:0;
+  }
+  .menu-hero-inner,
+  .service-cat > .container,
+  .bridal-inner { grid-template-columns:1fr; }
+  .menu-hero-inner > *,
+  .service-cat > .container > *,
+  .bridal-inner > * {
+    min-width:0;
+    max-width:100%;
+  }
+  .menu-hero-card { min-width:0; }
+  .service-cat-header,
+  .service-cat-header .section-title,
+  .service-cat-header .section-lead {
+    min-width:0;
+    max-width:100%;
+  }
+  .service-cat-header .section-title {
+    white-space:normal;
+    overflow-wrap:break-word;
+  }
+  .bridal-grid { grid-template-columns:1fr; }
+  .price-table { font-size:0.75rem; }
+  .price-table,
+  .price-table tbody,
+  .price-table tr,
+  .price-table td { display:block; }
+  .price-table thead { display:none; }
+  .price-table tr {
+    display:grid;
+    grid-template-columns:1fr;
+    align-items:start;
+    gap:5px;
+    padding:11px 0;
+    border-bottom:1px solid rgba(128,128,128,0.15);
+  }
+  .price-table tr:last-child { border-bottom:none; }
+  .price-table td {
+    border-bottom:none;
+    padding:0;
+    min-width:0;
+  }
+  .price-table td:last-child {
+    width:auto;
+    max-width:100%;
+    padding-left:0;
+    text-align:left;
+    white-space:normal;
+    overflow-wrap:normal;
+    line-height:1.35;
+    display:inline-flex;
+    justify-self:start;
+    color:var(--gold);
+    background:rgba(247,183,24,0.08);
+    border:1px solid rgba(247,183,24,0.14);
+    border-radius:999px;
+    padding:4px 9px;
+  }
+}
+@media (max-width:600px) {
+  html,
+  body {
+    max-width:100%;
+    overflow-x:hidden;
+  }
+  .menu-hero {
+    min-height:0;
+    padding:calc(var(--nav-h) + 42px) 1rem 48px;
+  }
+  .menu-hero-inner {
+    width:100%;
+    max-width:100%;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .menu-hero-inner > * {
+    width:100%;
+    max-width:100%;
+    min-width:0;
+  }
+  .menu-hero p {
+    max-width:100%;
+    overflow-wrap:anywhere;
+  }
+  .menu-hero-card {
+    width:100%;
+    max-width:340px;
+    padding:18px;
+  }
+  .menu-hero-card strong {
+    overflow-wrap:anywhere;
+  }
+  .cat-nav-wrap { padding:10px 1rem; }
+  .cat-nav-item { padding:10px 14px; font-size:0.62rem; letter-spacing:1.4px; }
+  .section.service-cat,
+  .section.bridal-section {
+    padding-top:58px;
+    padding-bottom:58px;
+  }
+  .service-cat > .container,
+  .bridal-inner {
+    width:100%;
+    max-width:100%;
+  }
+  .service-cat > .container > .service-cat-header,
+  .bridal-inner .service-cat-header {
+    margin-bottom:20px;
+  }
+  .service-cat-header .section-eyebrow {
+    font-size:0.54rem;
+    letter-spacing:3px;
+    margin-bottom:10px;
+    line-height:1.5;
+  }
+  .service-cat-header {
+    width:100%;
+    max-width:100%;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .service-cat-header .section-title {
+    font-size:clamp(1.82rem, 8.2vw, 2.2rem);
+    line-height:1.08;
+    text-align:center;
+    text-wrap:balance;
+    max-width:100%;
+  }
+  .service-cat-header .section-title em {
+    display:block;
+    margin-top:4px;
+    font-size:0.88em;
+    line-height:1.08;
+  }
+  .service-cat-header .section-lead {
+    max-width:270px;
+    margin-left:auto;
+    margin-right:auto;
+    padding:0 6px;
+    font-size:0.78rem;
+    line-height:1.65;
+    overflow-wrap:anywhere;
+  }
+  .service-cat-header .section-rule {
+    margin-top:14px;
+  }
+  .sub-cat { padding:20px 16px; }
+  .sub-cat-title { font-size:1.42rem; }
+  .menu-hero h1 { font-size:2.75rem; line-height:0.95; }
+  .menu-hero p {
+    width:100%;
+    max-width:320px;
+    font-size:0.86rem;
+    white-space:normal;
+    word-break:break-word;
+    overflow-wrap:anywhere;
+  }
+  .service-cat > .container { gap:20px; }
+  .section-title { overflow-wrap:break-word; }
+  .price-table td { font-size:0.72rem; }
+  .price-table td:last-child {
+    max-width:100%;
+  }
+  .bridal-pkg-top { flex-direction:column; gap:8px; }
+}
+</style>
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-logo"><img src="../images/logo.png" alt="PH Hair Studio"></div>
+  <div class="loader-line"></div>
+</div>
+
+<nav class="navbar">
+  <a class='nav-brand' href='/'>
+    <div class="nav-brand-circle"><img src="../images/logo.png" alt="PH Hair Studio Logo"></div>
+    <div>
+      <div class="nav-brand-text">PH Hair Studio</div>
+      <span class="nav-brand-sub">Unisex Salon &amp; Academy</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href='/'>Home</a></li>
+    <li><a href='/pages/about'>About</a></li>
+    <li><a href='/pages/services'>Services</a></li>
+    <li><a href='/pages/premium'>Premium</a></li>
+    <li><a href='/pages/transformations'>Transformations</a></li>
+    <li><a href='/pages/reviews'>Reviews</a></li>
+    <li><a href='/pages/contact'>Contact</a></li>
+  </ul>
+  <a href="#" class="nav-cta" data-open-booking>
+    <i class="fa-regular fa-calendar-check"></i> Book Now
+  </a>
+  <div class="nav-toggle" id="navToggle">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="nav-drawer" id="navDrawer">
+  <a href='/'><i class="fa-solid fa-house"></i> Home</a>
+  <a href='/pages/about'><i class="fa-solid fa-circle-info"></i> About</a>
+  <a href='/pages/services'><i class="fa-solid fa-scissors"></i> Services</a>
+  <a href='/pages/premium'><i class="fa-solid fa-crown"></i> Premium</a>
+  <a href='/pages/transformations'><i class="fa-solid fa-images"></i> Transformations</a>
+  <a href='/pages/reviews'><i class="fa-solid fa-star"></i> Reviews</a>
+  <a href='/pages/contact'><i class="fa-solid fa-location-dot"></i> Contact</a>
+  <a href="#" class="drawer-book" data-open-booking>
+    <i class="fa-brands fa-whatsapp"></i> Book Now via WhatsApp
+  </a>
+</div>
+
+
+<section class="menu-hero">
+  <div class="menu-hero-inner">
+    <div>
+      <span class="menu-kicker"><i class="fa-solid fa-crown"></i> PH Hair Studio Price List</span>
+      <h1>Salon <em>Menu</em></h1>
+      <p>Updated services and prices for PH Hair Studio - Unisex Salon &amp; Academy. Browse by category and book your appointment directly on WhatsApp.</p>
+    </div>
+    <div class="menu-hero-card">
+      <span>Call to book</span>
+      <strong>+91-6002550268</strong>
+      <span class="service-location-label">Location</span>
+      <strong class="service-location-detail">2nd Floor, Junction Mall, RKB Path</strong>
+    </div>
+  </div>
+</section>
+
+<div class="cat-nav-wrap">
+  <div class="cat-nav">
+    <button class="cat-nav-item active" data-scroll-target="#cat1">Women&apos;s Care</button>
+    <button class="cat-nav-item" data-scroll-target="#cat2">Men&apos;s Care</button>
+    <button class="cat-nav-item" data-scroll-target="#cat3">Waxing &amp; Bleaching</button>
+    <button class="cat-nav-item" data-scroll-target="#cat4">Hands, Feet &amp; Therapy</button>
+    <button class="cat-nav-item" data-scroll-target="#cat5">Facials &amp; Nails</button>
+    <button class="cat-nav-item" data-scroll-target="#cat6">Makeup &amp; Bridal</button>
+  </div>
+</div>
+
+<section id="cat1" class="section service-cat dark">
+  <div class="container">
+    <div class="service-cat-header reveal">
+      <span class="section-eyebrow">PH Hair Studio Menu</span>
+      <h2 class="section-title light">Women&apos;s <em>Care | Styling</em></h2>
+      <div class="section-rule center"></div>
+      <p class="section-lead light center">Call us to book your appointment: +91-6002550268</p>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">Basic Care</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Ladies Haircut with Shampoo + Blow Dry</td><td>&#8377;600/-</td></tr>
+          <tr><td>Haircut without Shampoo</td><td>&#8377;500/-</td></tr>
+          <tr><td>Blow Dry with shampoo</td><td>&#8377;450/-</td></tr>
+          <tr><td>Blow Dry without shampoo</td><td>&#8377;350/-</td></tr>
+          <tr><td>Straightening (Temporary)</td><td>&#8377;800/- onwards</td></tr>
+          <tr><td>Curling (Temporary)</td><td>&#8377;800/- onwards</td></tr>
+          <tr><td>Child Cut</td><td>&#8377;350/-</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">Styling</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Straightening</td><td>&#8377;4000/- onwards</td></tr>
+          <tr><td>Smoothing</td><td>&#8377;4500/- onwards</td></tr>
+          <tr><td>Rebonding</td><td>&#8377;5000/- onwards</td></tr>
+          <tr><td>Kerastraight Treatments</td><td>&#8377;7000/- onwards</td></tr>
+          <tr><td>Kerasmooth Treatments</td><td>&#8377;8000/- onwards</td></tr>
+          <tr><td>Keratin Treatment (GK/Brazilian)</td><td>&#8377;6000/- onwards</td></tr>
+          <tr><td>Brazilian Botox Treatment</td><td>&#8377;6500/- onwards</td></tr>
+          <tr><td>Premium Botox Treatment</td><td>&#8377;7000/- onwards</td></tr>
+          <tr><td>NanoPlastia Treatment</td><td>&#8377;7500/- onwards</td></tr>
+          <tr><td>Protein / Silk Treatment</td><td>&#8377;7000/- onwards</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">Treatments</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Anti Dandruff Treatment</td><td>&#8377;1800/- onwards</td></tr>
+          <tr><td>Hair Fall Treatment</td><td>&#8377;4500/- onwards</td></tr>
+          <tr><td>Frizzy Hair Treatment</td><td>&#8377;5000/- onwards</td></tr>
+          <tr><td>Colour Locking</td><td>&#8377;7000/- onwards</td></tr>
+          <tr><td>Dry Scalp Treatment</td><td>&#8377;8000/- onwards</td></tr>
+          <tr><td>Dry/Damage Hair Treatment</td><td>&#8377;6000/- onwards</td></tr>
+          <tr><td>Olaplex Treatment</td><td>&#8377;6500/- onwards</td></tr>
+          <tr><td>Olaplex Treatment<br><small>Add on service</small></td><td>&#8377;7000/- onwards</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">Global Hair Colour</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Majirel</td><td>&#8377;2500/- onwards</td></tr>
+          <tr><td>Inoa</td><td>&#8377;2800/- onwards</td></tr>
+          <tr><td>Root Touch Up (Inoa/Majirel)</td><td>&#8377;1300/- onwards</td></tr>
+          <tr><td>Highlight (Per Streak)</td><td>&#8377;350/- onwards</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">Fashion Hair Colour</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Ombre</td><td>&#8377;4000/- onwards</td></tr>
+          <tr><td>Balayage</td><td>&#8377;4500/- onwards</td></tr>
+          <tr><td>Multi-technique colour</td><td>&#8377;5000/- onwards</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">Spa and Rituals</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Hair Spa</td><td>&#8377;1400/- onwards</td></tr>
+          <tr><td>Power Spa</td><td>&#8377;1600/- onwards</td></tr>
+          <tr><td>Moroccan Oil Rituals</td><td>&#8377;3000/- onwards</td></tr>
+          <tr><td>Shea Rituals</td><td>&#8377;3000/- onwards</td></tr>
+          <tr><td>3TENX Rituals</td><td>&#8377;3000/- onwards</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">Piercing (Studex)</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Nose Piercing</td><td>&#8377;600/-</td></tr>
+          <tr><td>Ear piercing - both side</td><td>&#8377;1200/-</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="cat2" class="section service-cat light">
+  <div class="container">
+    <div class="service-cat-header reveal">
+      <span class="section-eyebrow">PH Hair Studio Menu</span>
+      <h2 class="section-title">Mens - <em>Care | Beauty | Spa</em></h2>
+      <div class="section-rule center"></div>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">Basic Care</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Haircut (Shampoo + Blowdry)</td><td>&#8377;400/-</td></tr>
+          <tr><td>Shampoo + Blowdry</td><td>&#8377;250/-</td></tr>
+          <tr><td>Shaving</td><td>&#8377;200/-</td></tr>
+          <tr><td>Beard Clipping</td><td>&#8377;200/-</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">Colour</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Majirel</td><td>&#8377;1100/-</td></tr>
+          <tr><td>Inoa</td><td>&#8377;1200/-</td></tr>
+          <tr><td>Beard Colour</td><td>&#8377;300/-</td></tr>
+          <tr><td>Moustache Colour</td><td>&#8377;100/-</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">Spa &amp; Rituals</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Hair Spa</td><td>&#8377;1000/- onwards</td></tr>
+          <tr><td>Power Spa</td><td>&#8377;1300/- onwards</td></tr>
+          <tr><td>PH Rituals</td><td>&#8377;2000/- onwards</td></tr>
+          <tr><td>Moroccan Oil Rituals</td><td>&#8377;2000/- onwards</td></tr>
+          <tr><td>Shea Rituals</td><td>&#8377;2000/- onwards</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">Treatments</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Anti Dandruff (Cleardose)</td><td>&#8377;1500/- onwards</td></tr>
+          <tr><td>Hair Fall (Aminexil)</td><td>&#8377;1500/- onwards</td></tr>
+          <tr><td>Frizzy Hair / Colour Locking (Powermix)</td><td>&#8377;1500/- onwards</td></tr>
+          <tr><td>Dry / Damage Hair Treatment</td><td>&#8377;1500/- onwards</td></tr>
+          <tr><td>Olaplex Treatment</td><td>&#8377;2000/- onwards</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="cat3" class="section service-cat cream">
+  <div class="container">
+    <div class="service-cat-header reveal">
+      <span class="section-eyebrow">PH Hair Studio Menu</span>
+      <h2 class="section-title">Bleaching, Waxing <em>Men/Women</em></h2>
+      <div class="section-rule center"></div>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">Bleaching - Men/Women</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Oxy/Gold</th></tr></thead>
+        <tbody>
+          <tr><td>Face</td><td>&#8377;400/&#8377;500</td></tr>
+          <tr><td>Neck</td><td>&#8377;300/&#8377;400</td></tr>
+          <tr><td>Back</td><td>&#8377;600/&#8377;700</td></tr>
+          <tr><td>Full Hands</td><td>&#8377;300/&#8377;400</td></tr>
+          <tr><td>Full Legs</td><td>&#8377;1000/&#8377;1200</td></tr>
+          <tr><td>Full Body</td><td>&#8377;2000/&#8377;2400</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">Waxing - Women</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Full Hand/Full Leg (Ricka/Bio Soft)</td><td>&#8377;700/-</td></tr>
+          <tr><td>Half Hand/Half Leg (Ricka/Bio Soft)</td><td>&#8377;500/-</td></tr>
+          <tr><td>Underarms (Ricka/Bio Soft)</td><td>&#8377;250/-</td></tr>
+          <tr><td>Back (Ricka/Bio Soft)</td><td>&#8377;700/-</td></tr>
+          <tr><td>Stomach (Ricka/Bio Soft)</td><td>&#8377;600/-</td></tr>
+          <tr><td>Face (Rica Bin Wax)</td><td>&#8377;800/-</td></tr>
+          <tr><td>Full Body</td><td>&#8377;2800/-</td></tr>
+          <tr><td>Bikini Waxing</td><td>&#8377;2500/-</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">Waxing - Men</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Full Hand/Full Leg (Ricka/Bio Soft)</td><td>&#8377;1000/-</td></tr>
+          <tr><td>Half Hand/Half Leg (Ricka/Bio Soft)</td><td>&#8377;800/-</td></tr>
+          <tr><td>Underarms (Ricka/Bio Soft)</td><td>&#8377;400/-</td></tr>
+          <tr><td>Back (Ricka/Bio Soft)</td><td>&#8377;800/-</td></tr>
+          <tr><td>Chest (Ricka/Bio Soft)</td><td>&#8377;800/-</td></tr>
+          <tr><td>Full Body</td><td>&#8377;4000/-</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="cat4" class="section service-cat dark">
+  <div class="container">
+    <div class="service-cat-header reveal">
+      <span class="section-eyebrow">PH Hair Studio Price List</span>
+      <h2 class="section-title light">Manicure, Pedicure, Threading <em>&amp; Therapies</em></h2>
+      <div class="section-rule center"></div>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">Manicure &amp; Pedicure</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Normal</td><td>&#8377;700/&#8377;900</td></tr>
+          <tr><td>Crystal</td><td>&#8377;1100/&#8377;1300</td></tr>
+          <tr><td>Bombini</td><td>&#8377;2000/&#8377;2500</td></tr>
+          <tr><td>AVL Cruise</td><td>&#8377;2000/&#8377;2500</td></tr>
+          <tr><td>Lotus Pro Therapy</td><td>&#8377;2500/&#8377;3000</td></tr>
+          <tr><td>Nail cut &amp; File</td><td>&#8377;150/-</td></tr>
+          <tr><td>Nail Cut File &amp; Polish</td><td>&#8377;200/-</td></tr>
+          <tr><td>Nail Polish</td><td>&#8377;100/-</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">Massages &amp; Therapies</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Swedish Massage (60/90 min)</td><td>&#8377;1200</td></tr>
+          <tr><td>Deep Tissue (60/90 min)</td><td>&#8377;2500/&#8377;3400</td></tr>
+          <tr><td>Foot Massage (20/30 min)</td><td>&#8377;700/&#8377;1000</td></tr>
+          <tr><td>Head Massage (20/30 min)</td><td>&#8377;700/&#8377;1000</td></tr>
+          <tr><td>Head, Neck &amp; Shoulder Massage (30/45 min)</td><td>&#8377;1000/&#8377;1400</td></tr>
+          <tr><td>Body Polishing</td><td>&#8377;5000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">Threading - Women</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Eyebrows / Upperlip / Chin / Forehead / Cheek</td><td>&#8377;50</td></tr>
+          <tr><td>Full Face</td><td>&#8377;250</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">Threading - Men</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Eyebrows / Upperlip / Chin / Forehead / Cheek</td><td>&#8377;100</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="cat5" class="section service-cat light">
+  <div class="container">
+    <div class="service-cat-header reveal">
+      <span class="section-eyebrow">PH Hair Studio Menu</span>
+      <h2 class="section-title">Facial Treatments <em>&amp; Nail Services</em></h2>
+      <div class="section-rule center"></div>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">O3+ Facials Menu</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>O3+ Quick Cleanse</td><td>&#8377;900/-</td></tr>
+          <tr><td>O3+ Deep Cleansing</td><td>&#8377;1400/-</td></tr>
+          <tr><td>O3+ Whitening Facial</td><td>&#8377;2800/-</td></tr>
+          <tr><td>O3+ Seaweed Facial</td><td>&#8377;3400/-</td></tr>
+          <tr><td>O3+ Luxury Diamond Facial</td><td>&#8377;3400/-</td></tr>
+          <tr><td>O3+ Radiant Facial</td><td>&#8377;3400/-</td></tr>
+          <tr><td>O3+ Ultra Relaxing Facial</td><td>&#8377;3500/-</td></tr>
+          <tr><td>O3+ Power Brightening Facial</td><td>&#8377;4500/-</td></tr>
+          <tr><td>O3+ Vitamin C + Facial</td><td>&#8377;5000/-</td></tr>
+          <tr><td>O3+ Oxygenetic Facial</td><td>&#8377;5000/-</td></tr>
+          <tr><td>O3+ Bridal Facial</td><td>&#8377;5500/-</td></tr>
+          <tr><td>O3+ D-Tan Advance Facial</td><td>&#8377;6000/-</td></tr>
+          <tr><td>O3+ D-Tan Agelock Pro-Facial</td><td>&#8377;6500/-</td></tr>
+          <tr><td>O3+ G.A Active Peel</td><td>&#8377;2500/-</td></tr>
+          <tr><td>O3+ Blackhead Removal / Eye care Treatment</td><td>&#8377;2000/-</td></tr>
+          <tr><td>O3+ Uplifting Treatment</td><td>&#8377;3000/-</td></tr>
+          <tr><td>O3+ Pigmentation Treatment</td><td>&#8377;3400/-</td></tr>
+          <tr><td>O3+ Acne / Tan Treatment</td><td>&#8377;3000/-</td></tr>
+          <tr><td>O3+ Power Mask (Add on Service)</td><td>&#8377;800/-</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">Lotus Facial</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Lotus Quick Cleanse</td><td>&#8377;900/-</td></tr>
+          <tr><td>Lotus Deep Cleansing</td><td>&#8377;1400/-</td></tr>
+          <tr><td>Lotus Glowdermine Facial</td><td>&#8377;2500/-</td></tr>
+          <tr><td>Lotus Goldsheen Facial</td><td>&#8377;2500/-</td></tr>
+          <tr><td>Lotus Acnex Facial</td><td>&#8377;2500/-</td></tr>
+          <tr><td>Lotus Depigmentation Facial</td><td>&#8377;2500/-</td></tr>
+          <tr><td>Lotus Instafair Facial</td><td>&#8377;3000/-</td></tr>
+          <tr><td>Lotus Bridal Glow Facial</td><td>&#8377;3500/-</td></tr>
+          <tr><td>Lotus 4 Layers Facial (Radiance / Whitening / Anti-aging)</td><td>&#8377;3500/-</td></tr>
+          <tr><td>Lotus preservita Fruit Facial</td><td>&#8377;4000/-</td></tr>
+          <tr><td>Lotus Ultimo Facial</td><td>&#8377;4500/-</td></tr>
+          <tr><td>Lotus Retemin Vitamin C Facial</td><td>&#8377;4500/-</td></tr>
+          <tr><td>Lotus Derma Sage Facial</td><td>&#8377;6000/-</td></tr>
+          <tr><td>Lotus Derma Sage 360 Skin Renewal Facial</td><td>&#8377;8000/-</td></tr>
+          <tr><td>Lotus Magic Mask (Add on service)</td><td>&#8377;600/-</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">Hydra &amp; Korean Facial</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Hydra Facial Basic</td><td>&#8377;4000</td></tr>
+          <tr><td>Hydra Facial Advance</td><td>&#8377;5000</td></tr>
+          <tr><td>Korean Skin GLASS GLOW FACIAL</td><td>&#8377;6000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">Nail Services</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Nail Extension Acrylic with Gel Polish</td><td>&#8377;2800</td></tr>
+          <tr><td>Nail Extension builder gel with Gel Polish</td><td>&#8377;2400</td></tr>
+          <tr><td>Nail Extension polygel with Gel Polish</td><td>&#8377;2000</td></tr>
+          <tr><td>Nail Extension with Chrome Design</td><td>&#8377;3000</td></tr>
+          <tr><td>Gel Over Lay Per Hand</td><td>&#8377;1000</td></tr>
+          <tr><td>Calyante Per Hand</td><td>&#8377;500</td></tr>
+          <tr><td>Gel Polish Remove</td><td>&#8377;500</td></tr>
+          <tr><td>Extension Removing</td><td>&#8377;800</td></tr>
+          <tr><td>Mylar Per Finger</td><td>&#8377;350</td></tr>
+          <tr><td>Glass Foil Design per Finger</td><td>&#8377;250</td></tr>
+          <tr><td>Sarwaski Per Finger</td><td>&#8377;300</td></tr>
+          <tr><td>Glitter Per Finger</td><td>&#8377;100</td></tr>
+          <tr><td>Decal Per Finger</td><td>&#8377;50</td></tr>
+          <tr><td>9D Cat (Full hand)</td><td>&#8377;2600</td></tr>
+          <tr><td>Marble Design Per Finger</td><td>&#8377;200</td></tr>
+          <tr><td>Art Design</td><td>&#8377;200</td></tr>
+          <tr><td>Infill Refill</td><td>&#8377;1800</td></tr>
+          <tr><td>Gel Nail Polish</td><td>&#8377;1200</td></tr>
+        </tbody>
+      </table>
+      <p class="membership-note">Life Time Membership @1000/-</p>
+      <p class="membership-note">*GST as Applicable on Total Bill</p>
+    </div>
+  </div>
+</section>
+
+<section id="cat6" class="section bridal-section">
+  <div class="container bridal-inner">
+    <div class="service-cat-header reveal">
+      <span class="section-eyebrow">PH Hair Studio Menu</span>
+      <h2 class="section-title light">Makeup &amp; Styling <em>Service Menu</em></h2>
+      <div class="section-rule center"></div>
+    </div>
+
+    <div class="sub-cat reveal">
+      <h3 class="sub-cat-title">Makeup &amp; Styling</h3>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Hair Jura</td><td>&#8377;1000</td></tr>
+          <tr><td>Bridal Hair Jura</td><td>&#8377;1500</td></tr>
+          <tr><td>Saree Draping / Lehenga Outfit</td><td>&#8377;1000</td></tr>
+          <tr><td>Eye Makeup</td><td>&#8377;1500</td></tr>
+          <tr><td>Natural Makeup</td><td>&#8377;2000</td></tr>
+          <tr><td>Light Makeup</td><td>&#8377;2500</td></tr>
+          <tr><td>Party Makeup (Including saree / Lehenga Draping)</td><td>&#8377;3000</td></tr>
+          <tr><td>Ring Sangeet Ceremony Makeup</td><td>&#8377;5000</td></tr>
+          <tr><td>Wedding Makeup (Makeup Studio/ PAC</td><td>&#8377;10000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bridal-packages reveal">
+      <div class="bridal-pkg">
+        <div class="bridal-pkg-top">
+          <h4>Bridal Package</h4>
+          <span class="bridal-pkg-price">&#8377;25000</span>
+        </div>
+        <p>Haircut, Hair Spa, Bridal Facial, Body Polishing, Pedicure, Manicure, Full Body Waxing, Full Face Threading, Face-Neck &amp; Back Bleach, Light Party Makeup for 2 friends</p>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">PH Hair Studio</div>
+      <div class="gold-divider footer-divider">
+        <div class="line"></div><div class="gem"></div>
+      </div>
+      <p class="footer-brand-desc">Your premium unisex salon, bridal studio, and nail extension destination at Sohum Junction Mall, H S Road, RKB Path, Dibrugarh.</p>
+      <div class="footer-social">
+        <a href="https://share.google/SBqxm7L2JY4TTRa3z" target="_blank" rel="noopener noreferrer" class="s-google" title="Google Profile">
+          <i class="fa-brands fa-google"></i>
+        </a>
+        <a href="https://www.facebook.com/p/PH-Unisex-Salon-Academy-61565883274161" target="_blank" rel="noopener noreferrer" class="s-facebook" title="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="https://www.instagram.com/_ph_hairstudio_/" target="_blank" rel="noopener noreferrer" class="s-instagram" title="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://wa.me/916002550268" target="_blank" rel="noopener noreferrer" class="s-whatsapp" title="WhatsApp">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <a href="tel:+916002550268" title="Call Us">
+          <i class="fa-solid fa-phone"></i>
+        </a>
+        <a href="https://share.google/SBqxm7L2JY4TTRa3z" target="_blank" rel="noopener noreferrer" class="s-google" title="Google Maps">
+          <i class="fa-solid fa-location-dot"></i>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href='/pages/about'><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+        <li><a href='/pages/services'><i class="fa-solid fa-chevron-right"></i> Services</a></li>
+        <li><a href='/pages/premium'><i class="fa-solid fa-chevron-right"></i> Premium</a></li>
+        <li><a href='/pages/transformations'><i class="fa-solid fa-chevron-right"></i> Transformations</a></li>
+        <li><a href='/pages/reviews'><i class="fa-solid fa-chevron-right"></i> Reviews</a></li>
+        <li><a href='/pages/contact'><i class="fa-solid fa-chevron-right"></i> Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href='/pages/services#cat1'><i class="fa-solid fa-chevron-right"></i> Women&apos;s Care</a></li>
+        <li><a href='/pages/services#cat2'><i class="fa-solid fa-chevron-right"></i> Men&apos;s Care</a></li>
+        <li><a href='/pages/services#cat3'><i class="fa-solid fa-chevron-right"></i> Waxing &amp; Bleaching</a></li>
+        <li><a href='/pages/services#cat4'><i class="fa-solid fa-chevron-right"></i> Hands, Feet &amp; Therapy</a></li>
+        <li><a href='/pages/services#cat5'><i class="fa-solid fa-chevron-right"></i> Facials &amp; Nails</a></li>
+        <li><a href='/pages/services#cat6'><i class="fa-solid fa-chevron-right"></i> Makeup &amp; Bridal</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Opening Hours</h5>
+      <ul class="footer-hours">
+        <li><span>Mon &#8211; Fri</span><span>10am &#8211; 8pm</span></li>
+        <li><span>Saturday</span><span>10am &#8211; 8pm</span></li>
+        <li><span>Sunday</span><span>10am &#8211; 8pm</span></li>
+      </ul>
+      <a href="tel:+916002550268" class="footer-phone">
+        <i class="fa-solid fa-phone"></i>+91-6002550268
+      </a>
+      <p class="footer-address">2nd Floor, Sohum Junction Mall, H S Road, RKB Path, Dibrugarh, Assam 786001</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&#169; 2025 PH Hair Studio Unisex Salon. All rights reserved.</p>
+    <p>Made with &#10084;&#65039; by Madhurjya &amp; Jayant</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/916002550268" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<div id="booking-modal" class="bm-overlay" role="dialog" aria-modal="true" aria-labelledby="bm-title">
+  <div class="bm-panel">
+    <button class="bm-close" id="bmClose" aria-label="Close">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="bm-header">
+      <span class="bm-eyebrow">Reserve Your Visit</span>
+      <h2 class="bm-title" id="bm-title">Book an <em>Appointment</em></h2>
+      <div class="bm-rule"></div>
+    </div>
+    <div class="bm-body">
+      <div class="bm-row bm-row-2">
+        <div class="bm-field">
+          <label for="bm-name">Full Name <span class="bm-req">*</span></label>
+          <input type="text" id="bm-name" placeholder="Your name" autocomplete="name" name="bm-name">
+        </div>
+        <div class="bm-field">
+          <label for="bm-phone">Phone Number <span class="bm-req">*</span></label>
+          <input type="tel" id="bm-phone" placeholder="+91 XXXXX XXXXX" autocomplete="tel" name="bm-phone">
+        </div>
+      </div>
+      <div class="bm-row bm-row-2">
+        <div class="bm-field">
+          <label for="bm-service">Service</label>
+          <select id="bm-service" name="bm-service">
+            <option value="">&#8212; Select a service &#8212;</option>
+            <optgroup label="Women&apos;s Care | Styling">
+              <option>Ladies Haircut with Shampoo + Blow Dry</option>
+              <option>Straightening / Smoothing / Rebonding</option>
+              <option>Global Hair Colour</option>
+              <option>Fashion Hair Colour</option>
+              <option>Hair Spa / Rituals</option>
+            </optgroup>
+            <optgroup label="Mens - Care | Beauty | Spa">
+              <option>Haircut (Shampoo + Blowdry)</option>
+              <option>Shaving / Beard Clipping</option>
+              <option>Mens Colour</option>
+              <option>Mens Spa &amp; Rituals</option>
+              <option>Mens Treatments</option>
+            </optgroup>
+            <optgroup label="Bleaching, Waxing Men/Women">
+              <option>Bleaching</option>
+              <option>Waxing - Women</option>
+              <option>Waxing - Men</option>
+            </optgroup>
+            <optgroup label="Manicure, Pedicure, Threading &amp; Therapies">
+              <option>Manicure &amp; Pedicure</option>
+              <option>Massages &amp; Therapies</option>
+              <option>Threading - Women</option>
+              <option>Threading - Men</option>
+            </optgroup>
+            <optgroup label="Facial Treatments &amp; Nail Services">
+              <option>O3+ Facials Menu</option>
+              <option>Lotus Facial</option>
+              <option>Hydra &amp; Korean Facial</option>
+              <option>Nail Services</option>
+            </optgroup>
+            <optgroup label="Makeup &amp; Styling Service Menu">
+              <option>Party Makeup</option>
+              <option>Wedding Makeup</option>
+              <option>Bridal Package</option>
+              <option>Hair Jura</option>
+              <option>Saree Draping / Lehenga Outfit</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="bm-field">
+          <label for="bm-date">Preferred Date</label>
+          <input type="date" id="bm-date" name="bm-date">
+        </div>
+      </div>
+      <div class="bm-row bm-row-2">
+        <div class="bm-field">
+          <label for="bm-time">Preferred Time</label>
+          <select id="bm-time" name="bm-time">
+            <option value="">&#8212; Select time &#8212;</option>
+            <option>10:00 AM</option><option>10:30 AM</option>
+            <option>11:00 AM</option><option>11:30 AM</option>
+            <option>12:00 PM</option><option>12:30 PM</option>
+            <option>01:00 PM</option><option>01:30 PM</option>
+            <option>02:00 PM</option><option>02:30 PM</option>
+            <option>03:00 PM</option><option>03:30 PM</option>
+            <option>04:00 PM</option><option>04:30 PM</option>
+            <option>05:00 PM</option><option>05:30 PM</option>
+            <option>06:00 PM</option><option>06:30 PM</option>
+            <option>07:00 PM</option><option>07:30 PM</option>
+          </select>
+        </div>
+        <div class="bm-field">
+          <label for="bm-msg">Message <span class="bm-opt">(optional)</span></label>
+          <input type="text" id="bm-msg" placeholder="Any special requests&#8230;" name="bm-msg">
+        </div>
+      </div>
+      <div class="bm-note">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span>Tapping <strong>Confirm Booking</strong> opens WhatsApp with your details pre-filled so we can confirm instantly.</span>
+      </div>
+      <button class="bm-submit" data-booking-submit>
+        <i class="fa-brands fa-whatsapp"></i> Confirm Booking via WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
+
