@@ -67,6 +67,36 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* \u{2500}\u{2500} Gallery Lightbox \u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500}\u{2500} */
+  /* Play videos only while they are visible. Autoplay must begin muted;
+     visitors can unmute with the native video controls. */
+  const viewportVideos = document.querySelectorAll('video[data-autoplay-visible]');
+  if (viewportVideos.length) {
+    const videoObserver = new IntersectionObserver((entries) => {
+      entries.forEach(({ target: video, isIntersecting, intersectionRatio }) => {
+        if (isIntersecting && intersectionRatio >= 0.35) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+    }, { threshold: [0, 0.35] });
+
+    viewportVideos.forEach(video => videoObserver.observe(video));
+
+    document.addEventListener('visibilitychange', () => {
+      viewportVideos.forEach(video => {
+        if (document.hidden) {
+          video.pause();
+          return;
+        }
+
+        const rect = video.getBoundingClientRect();
+        const visibleHeight = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
+        if (visibleHeight >= rect.height * 0.35) video.play().catch(() => {});
+      });
+    });
+  }
+
   const lb = document.getElementById('lightbox');
   if (lb) {
     const lbImg = lb.querySelector('.lb-img');
