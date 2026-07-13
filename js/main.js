@@ -71,30 +71,48 @@ document.addEventListener('DOMContentLoaded', () => {
      visitors can unmute with the native video controls. */
   const viewportVideos = document.querySelectorAll('video[data-autoplay-visible]');
   if (viewportVideos.length) {
-    const videoObserver = new IntersectionObserver((entries) => {
-      entries.forEach(({ target: video, isIntersecting, intersectionRatio }) => {
-        if (isIntersecting && intersectionRatio >= 0.35) {
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      });
-    }, { threshold: [0, 0.35] });
+    const visibleRatio = video => {
+      const rect = video.getBoundingClientRect();
+      const visibleHeight = Math.max(0, Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0));
+      return rect.height ? visibleHeight / rect.height : 0;
+    };
 
-    viewportVideos.forEach(video => videoObserver.observe(video));
-
-    document.addEventListener('visibilitychange', () => {
+    const pauseOtherVideos = activeVideo => {
       viewportVideos.forEach(video => {
-        if (document.hidden) {
-          video.pause();
-          return;
-        }
-
-        const rect = video.getBoundingClientRect();
-        const visibleHeight = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
-        if (visibleHeight >= rect.height * 0.35) video.play().catch(() => {});
+        if (video !== activeVideo) video.pause();
       });
+    };
+
+    const playMostVisibleVideo = () => {
+      if (document.hidden) {
+        viewportVideos.forEach(video => video.pause());
+        return;
+      }
+
+      let activeVideo = null;
+      let highestRatio = 0.35;
+      viewportVideos.forEach(video => {
+        const ratio = visibleRatio(video);
+        if (ratio >= highestRatio) {
+          activeVideo = video;
+          highestRatio = ratio;
+        }
+      });
+
+      pauseOtherVideos(activeVideo);
+      activeVideo?.play().catch(() => {});
+    };
+
+    const videoObserver = new IntersectionObserver(playMostVisibleVideo, {
+      threshold: [0, 0.35, 0.5, 0.75, 1]
     });
+
+    viewportVideos.forEach(video => {
+      videoObserver.observe(video);
+      video.addEventListener('play', () => pauseOtherVideos(video));
+    });
+
+    document.addEventListener('visibilitychange', playMostVisibleVideo);
   }
 
   const lb = document.getElementById('lightbox');
